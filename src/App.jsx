@@ -1,17 +1,16 @@
-import { useState } from "react";
+
+import { CounterProvider } from "./CounterContext";
 import CounterDisplay from "./CounterDisplay";
 import IncrementButton from "./IncrementButton";
 import DecrementButton from "./DecrementButton";
 
 export default function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <div>
-      <CounterDisplay count={count} />
-      <IncrementButton setCount={setCount} />
+    <CounterProvider>
+      <CounterDisplay />
+      <IncrementButton />
       &nbsp;
-      <DecrementButton setCount={setCount} />
-    </div>
+      <DecrementButton />
+    </CounterProvider>
   );
 }
