@@ -1,13 +1,24 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useReducer } from "react";
 
 const CounterContext = createContext();
 
+function counterReducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    case "decrement":
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
 export function CounterProvider({ children }) {
-  const [count, setCount] = useState(0);
+  const [state, dispatch] = useReducer(counterReducer, { count: 0 });
 
   return (
-    <CounterContext.Provider value={{ count, setCount }}>
+    <CounterContext.Provider value={{ state, dispatch }}>
       {children}
     </CounterContext.Provider>
   );

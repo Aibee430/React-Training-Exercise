@@ -1,4 +1,3 @@
-
 import { CounterProvider } from "./CounterContext";
 import CounterDisplay from "./CounterDisplay";
 import IncrementButton from "./IncrementButton";
@@ -8,9 +7,9 @@ export default function App() {
   return (
     <CounterProvider>
       <CounterDisplay />
-      <IncrementButton />
-      &nbsp;
       <DecrementButton />
+      &nbsp;
+      <IncrementButton />
     </CounterProvider>
   );
 }
